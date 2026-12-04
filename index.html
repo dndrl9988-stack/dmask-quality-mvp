@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>D마스크 품질 관리</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">D</span><div><b>D MASK</b><small>로트 품질 관리</small></div></div>
+      <div class="nav-label">현장 관리</div>
+      <a class="nav active" href="#overview"><span>◫</span> 오늘의 품질</a>
+      <a class="nav" href="#lots"><span>▤</span> 생산 로트 보기 <i id="nav-open-count">0</i></a>
+      <a class="nav" href="#model"><span>⌁</span> AI 사용 준비</a>
+      <div class="sidebar-note"><span class="pulse"></span><div><b>AI 예측 준비 전</b><small>사람이 검사하고 설비는 직접 조작합니다</small></div></div>
+      <div class="sidebar-bottom">D 제조공정 × 2<br><span>MVP · 현장 검증 전</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div class="crumb">생산 관리 <span>/</span> 품질 확인</div><div class="top-right"><span class="local-pill">● 이 브라우저에 저장</span><span class="avatar">D</span><span>D사 관리자</span></div></header>
+      <div class="content" id="overview">
+        <section class="page-heading"><div><div class="eyebrow">생산 현황</div><h1>불량률과 현장 검사</h1><p>로트마다 처음 확인한 불량 수와 현장 조치를 적습니다. 월별 불량률도 함께 봅니다.</p></div><div class="heading-actions"><span class="synthetic-badge"><span>교육용 합성 데이터</span> · 실제 생산 실적 아님</span><button class="button primary" id="open-lot">＋ 로트 등록</button></div></section>
+        <section class="alert-banner"><div class="alert-mark">i</div><div><b>AI는 아직 불량을 예측하지 않습니다</b><p>먼저 실제 불량 기준과 정상·불량 로트를 준비해야 합니다. 시험할 로트를 따로 정하기 전까지 예측 점수와 자동 경보는 내지 않습니다.</p></div><a href="#model">AI 사용 준비 보기</a></section>
+        <section class="kpi-grid" id="kpis"></section>
+        <section class="main-grid">
+          <article class="card trend-card"><div class="card-head"><div><span class="eyebrow">월별 생산 기록</span><h2>월별 공정 불량률</h2></div><span class="target-chip">목표 <b>4.0%</b></span></div><div id="chart" class="chart"></div><div class="chart-foot"><span><i class="legend-dot"></i> 처음 확인한 불량률</span><span>검사를 마친 로트만 반영</span></div></article>
+          <article class="card action-card"><div class="card-head"><div><span class="eyebrow">현장 확인</span><h2>추가 검사 요청</h2></div><span class="count-badge" id="open-count">0</span></div><div id="queue"></div><button class="button ghost full" id="go-lots">전체 로트 보기</button></article>
+        </section>
+        <section class="card table-card" id="lots"><div class="card-head table-head"><div><span class="eyebrow">로트별 생산 기록</span><h2>최근 생산 로트</h2><p>로트를 직접 적거나 CSV 파일로 가져올 수 있습니다. 입력과 수정 기록은 이 브라우저에 저장합니다.</p></div><div class="table-tools"><select id="status-filter" aria-label="검사 상태로 로트 보기"><option value="all">전체 로트</option><option value="inspectionRequested">추가 검사 요청</option><option value="collecting">검사 전</option><option value="verified">검사 완료</option></select><label for="import-csv" class="button outline upload-button">CSV 가져오기</label><input type="file" id="import-csv" accept=".csv,text/csv" hidden><button id="export-csv" class="button outline">CSV 내보내기</button></div></div><div class="table-wrap"><table><thead><tr><th>생산일 / 로트</th><th>공정 / 설비</th><th>생산 수량</th><th>처음 확인한 불량 수</th><th>불량률</th><th>검사 상태</th><th></th></tr></thead><tbody id="lot-rows"></tbody></table></div><div class="table-foot"><span id="row-count"></span><span>※ 검사를 마친 로트만 불량률에 반영합니다</span></div></section>
+        <section class="readiness card" id="model"><div class="readiness-icon">⌁</div><div class="readiness-copy"><span class="eyebrow">AI 사용 준비</span><h2>AI 불량 예측은 준비 전입니다</h2><p>교육용 합성 로트로는 AI를 학습하거나 성능을 확인하지 않습니다. 실제 생산 로트와 현장에서 합의한 기준부터 준비해 주세요.</p><div class="gate-list"><span>○ 불량 분류 기준 합의</span><span>○ 생산 날짜순으로 학습·검증·시험 로트 분리</span><span>○ 정상·불량 로트 최소 수량 합의</span><span>○ 성능 확인용 시험 로트 확정</span></div></div><div class="readiness-status"><b>준비 전</b><small>예측값 없음</small></div></section>
+        <footer>본 MVP의 기본 로트와 목표값은 교육용 합성 예시입니다. 품질 판정과 출고 승인은 담당자가 수행합니다.</footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="lot-dialog"><form id="lot-form" method="dialog"><div class="modal-head"><div><span class="eyebrow">생산 기록</span><h2>생산 로트 등록</h2></div><button type="button" class="icon-button" data-close aria-label="닫기">×</button></div><div class="form-grid">
+    <label>로트 번호<input name="lotId" required placeholder="예: DM-2026-12-A"></label><label>원단 로트<input name="materialLot" required placeholder="예: MAT-2026-1201"></label>
+    <label>생산일<input name="productionDate" type="date" required></label><label>공정<select name="process"><option value="input">원자재 입고</option><option value="forming" selected>성형</option><option value="production">융착·제품 생산</option><option value="sealing">실링</option><option value="packaging">자동 포장</option></select></label>
+    <label>설비<input name="equipmentId" required placeholder="성형기 1"></label><label>작업조<input name="shift" required value="주간"></label>
+    <label>생산 수량<input name="producedUnits" type="number" min="1" step="1" required></label><label>처음 확인한 불량 수<input name="firstDefectUnits" type="number" min="0" step="1" required value="0"></label>
+    <label class="wide">불량 유형<input name="defectType" placeholder="불량이 없으면 비워 두세요"></label>
+  </div><p class="form-help">검사를 마치기 전에는 월별 불량률에 넣지 않습니다. 기록은 이 브라우저에 저장합니다.</p><div class="form-error" id="lot-error" role="alert"></div><div class="modal-actions"><button type="button" class="button ghost" data-close>취소</button><button class="button primary" type="submit">등록하기</button></div></form></dialog>
+  <dialog id="action-dialog"><form id="action-form" method="dialog"><div class="modal-head"><div><span class="eyebrow" id="action-eyebrow">로트 현장 기록</span><h2 id="action-title">현장 조치</h2></div><button type="button" class="icon-button" data-close aria-label="닫기">×</button></div><p class="action-context" id="action-context"></p><label id="action-label" class="stacked">검사 이유와 조치<textarea name="note" required rows="4" placeholder="무엇을 확인했고, 어떤 조치를 했는지 적어 주세요"></textarea></label><div class="form-error" id="action-error" role="alert"></div><div class="modal-actions"><button type="button" class="button ghost" data-close>취소</button><button class="button primary" type="submit">기록하기</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
+
